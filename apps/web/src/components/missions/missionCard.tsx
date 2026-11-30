@@ -13,12 +13,14 @@ import {
   SectionWrapper,
 } from "@/components/page/pageWrappers"
 import { RyogoCaption, RyogoSmall, RyogoTiny } from "@/components/typography"
+import { FRESH_CONTENT_ANIMATION_CUTOFF_MINUTES } from "@/lib/uiConfig"
 import { FindMissionsByUserIdType } from "@ryogo-travel-app/api/services/mission.services"
+import { differenceInMinutes } from "date-fns"
 import { ChevronRight, CircleCheckBig } from "lucide-react"
 import moment from "moment"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
-import { useState, useTransition } from "react"
+import { useOptimistic, useTransition } from "react"
 import { toast } from "sonner"
 
 export default function MissionCard({
@@ -28,19 +30,18 @@ export default function MissionCard({
 }) {
   const t = useTranslations("Dashboard.Missions")
   const [isPending, startTransition] = useTransition()
-  const [isRead, setIsRead] = useState(mission.isRead)
+  const [isRead,setIsRead] = useOptimistic(mission.isRead)
 
   const markRead = async () => {
     startTransition(async () => {
+      setIsRead(true)
       const result = await changeIsReadMissionAction({
         missionId: mission.id,
         assignedUserId: mission.userId,
         agencyId: mission.agencyId,
         isRead: true,
       })
-      if (result) {
-        setIsRead(result.isRead)
-      } else {
+      if (!result) {
         toast.error(t("Card.ErrorMarkingRead"))
       }
     })
@@ -48,15 +49,14 @@ export default function MissionCard({
 
   const markUnread = async () => {
     startTransition(async () => {
+      setIsRead(false)
       const result = await changeIsReadMissionAction({
         missionId: mission.id,
         assignedUserId: mission.userId,
         agencyId: mission.agencyId,
         isRead: false,
       })
-      if (result) {
-        setIsRead(result.isRead)
-      } else {
+      if (!result) {
         toast.error(t("Card.ErrorMarkingUnread"))
       }
     })
@@ -65,7 +65,7 @@ export default function MissionCard({
   return (
     <SectionWrapper
       id={mission.id}
-      className={`transition-all delay-200 duration-300 ease-in ${isRead ? "opacity-70" : ""} ${mission.isCritical ? "border-l-4 border-red-700 dark:border-red-300" : ""}`}
+      className={`${differenceInMinutes(new Date(), mission.createdAt) < FRESH_CONTENT_ANIMATION_CUTOFF_MINUTES ? "animate-zoom-in" : ""} transition-all delay-200 duration-300 ease-in ${isRead ? "opacity-70" : ""} ${mission.isCritical ? "border-l-4 border-red-700 dark:border-red-300" : ""}`}
     >
       <SectionRowWrapper className="items-center justify-between">
         <SectionRowWrapper className="items-center justify-start">

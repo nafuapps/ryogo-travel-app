@@ -59,6 +59,7 @@ export const SUBSCRIPTION_DOWNGRADE_TO_BASIC_GRACE_DAYS = 2
 
 //Expiry Alerts
 export const EXPIRY_WARNING_DAYS = 7
+export const FRESH_CONTENT_ANIMATION_CUTOFF_MINUTES = 2
 
 //Support
 export const TOTAL_RATING_STARS = 5

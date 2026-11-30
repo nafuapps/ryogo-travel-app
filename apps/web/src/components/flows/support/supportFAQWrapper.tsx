@@ -1,4 +1,5 @@
 import { RyogoEnclosedIcon } from "@/components/icons/ryogoIcon"
+import { SectionWrapper } from "@/components/page/pageWrappers"
 import { RyogoCaption, RyogoSmall } from "@/components/typography"
 import { ChevronRight } from "lucide-react"
 
@@ -9,9 +10,9 @@ export type SupportFAQItemType = {
 
 export function SupportFAQWrapper({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col justify-center divide-y items-center w-full bg-white dark:bg-slate-800 p-4 lg:p-5 rounded-lg shadow-xs">
+    <SectionWrapper id="faqs" className="justify-center divide-y items-center">
       {children}
-    </div>
+    </SectionWrapper>
   )
 }
 

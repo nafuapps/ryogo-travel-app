@@ -19,7 +19,7 @@ import { ChevronRight, CircleCheckBig, Trash } from "lucide-react"
 import moment from "moment"
 import { useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
-import { useState, useTransition } from "react"
+import { useOptimistic, useTransition } from "react"
 import { toast } from "sonner"
 
 export default function ReminderCard({
@@ -32,19 +32,18 @@ export default function ReminderCard({
   const t = useTranslations("Dashboard.Reminders")
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [isRead, setIsRead] = useState(reminder.isRead)
+  const [isRead, setIsRead] = useOptimistic(reminder.isRead)
 
   const markRead = async () => {
     startTransition(async () => {
+      setIsRead(true)
       const result = await changeIsReadMissionAction({
         missionId: reminder.id,
         assignedUserId: reminder.userId,
         agencyId: reminder.agencyId,
         isRead: true,
       })
-      if (result) {
-        setIsRead(result.isRead)
-      } else {
+      if (!result) {
         toast.error(t("Card.ErrorMarkingDone"))
       }
     })
@@ -52,15 +51,14 @@ export default function ReminderCard({
 
   const markUnread = async () => {
     startTransition(async () => {
+      setIsRead(false)
       const result = await changeIsReadMissionAction({
         missionId: reminder.id,
         assignedUserId: reminder.userId,
         agencyId: reminder.agencyId,
         isRead: false,
       })
-      if (result) {
-        setIsRead(result.isRead)
-      } else {
+      if (!result) {
         toast.error(t("Card.ErrorMarkingUndone"))
       }
     })

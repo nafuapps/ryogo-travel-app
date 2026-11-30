@@ -6,7 +6,9 @@ import {
   SectionWrapper,
 } from "@/components/page/pageWrappers"
 import { RyogoCaption, RyogoTiny } from "@/components/typography"
+import { FRESH_CONTENT_ANIMATION_CUTOFF_MINUTES } from "@/lib/uiConfig"
 import { FindFeedNotificationsByAgencyIdType } from "@ryogo-travel-app/api/services/notification.services"
+import { differenceInMinutes } from "date-fns"
 import { ChevronRight } from "lucide-react"
 import moment from "moment"
 import { useTranslations } from "next-intl"
@@ -21,7 +23,10 @@ export default function NotificationCard({
 }) {
   const t = useTranslations("Dashboard.Feed.Notifications")
   return (
-    <SectionWrapper id={notification.id}>
+    <SectionWrapper
+      id={notification.id}
+      className={`${differenceInMinutes(new Date(), notification.createdAt) < FRESH_CONTENT_ANIMATION_CUTOFF_MINUTES ? "animate-zoom-in" : ""}`}
+    >
       <SectionRowWrapper className="items-center justify-start">
         <RyogoEnclosedIcon
           icon={getEntityIcon(notification.entityType)}

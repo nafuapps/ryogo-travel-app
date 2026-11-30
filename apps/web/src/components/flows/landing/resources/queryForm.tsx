@@ -88,7 +88,7 @@ export default function QueryForm() {
   }
 
   return (
-    <ScrollZoomIn className="flex flex-col border rounded-lg p-6 md:p-8 gap-4 md:gap-5 w-full shadow-md bg-white dark:bg-sky-950">
+    <ScrollZoomIn className="flex flex-col border rounded-lg p-6 md:p-8 gap-4 md:gap-5 w-full shadow bg-white dark:bg-sky-950">
       <FormWrapper
         form={form}
         id={"queryForm"}

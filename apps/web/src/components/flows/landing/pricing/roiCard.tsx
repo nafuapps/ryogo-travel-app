@@ -422,7 +422,7 @@ function TabSelect({
             className={`flex w-full items-center rounded transition justify-center p-1.5 md:p-2 ${
               selected === tab
                 ? "bg-slate-900 dark:bg-slate-50 shadow"
-                : "hover:bg-slate-100 dark:hover:bg-slate-700 hover:shadow-xs"
+                : "hover:bg-slate-100 dark:hover:bg-slate-700 hover:shadow"
             }`}
           >
             <RyogoCaption color={selected === tab ? "white" : "slate"}>

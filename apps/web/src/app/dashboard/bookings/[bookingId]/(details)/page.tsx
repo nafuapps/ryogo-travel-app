@@ -4,6 +4,7 @@ import BookingDetailHeaderTabs from "@/components/header/detailHeaderTabs/bookin
 import { pageDescription, pageTitle } from "@/components/page/pageCommons"
 import { MainWrapper } from "@/components/page/pageWrappers"
 import { readPermissions } from "@/lib/permissions"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import { bookingServices } from "@ryogo-travel-app/api/services/booking.services"
 import {
   BookingStatusEnum,
@@ -41,6 +42,7 @@ export default async function BookingDetailsPage({
     <MainWrapper>
       <DashboardHeader pathName={"/dashboard/bookings/[id]"} />
       {feedback === "true" &&
+        shouldDisplayFeedback() &&
         bookingDetails.status === BookingStatusEnum.LEAD && (
           <NewFeedbackComponent
             entityId={bookingId}

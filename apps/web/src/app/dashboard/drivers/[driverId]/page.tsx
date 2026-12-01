@@ -6,6 +6,7 @@ import DriverDetailHeaderTabs from "@/components/header/detailHeaderTabs/driverD
 import { pageDescription, pageTitle } from "@/components/page/pageCommons"
 import { MainWrapper } from "@/components/page/pageWrappers"
 import { readPermissions } from "@/lib/permissions"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import { driverServices } from "@ryogo-travel-app/api/services/driver.services"
 import {
   ProductFeedbackTypeEnum,
@@ -41,7 +42,7 @@ export default async function DriverDetailsPage({
   return (
     <MainWrapper>
       <DashboardHeader pathName={"/dashboard/drivers/[id]"} />
-      {feedback === "true" && (
+      {feedback === "true" && shouldDisplayFeedback() && (
         <NewFeedbackComponent
           entityId={driverId}
           feedbackType={ProductFeedbackTypeEnum.NEW_DRIVER}

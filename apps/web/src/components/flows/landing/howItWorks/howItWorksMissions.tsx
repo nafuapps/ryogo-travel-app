@@ -21,7 +21,6 @@ import { useTranslations } from "next-intl"
 export default function HowItWorksMissionsSection() {
   const t = useTranslations("Landing.HowItWorks.Missions")
 
-  //TODO: Add product images
   const items: SlideshowItemType[] = [
     {
       src: "/how_it_works/missions/receive.webm",

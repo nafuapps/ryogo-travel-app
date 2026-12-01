@@ -6,6 +6,7 @@ import UserDetailHeaderTabs from "@/components/header/detailHeaderTabs/userDetai
 import { pageDescription, pageTitle } from "@/components/page/pageCommons"
 import { MainWrapper } from "@/components/page/pageWrappers"
 import { readPermissions } from "@/lib/permissions"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import { userServices } from "@ryogo-travel-app/api/services/user.services"
 import { ProductFeedbackTypeEnum } from "@ryogo-travel-app/db/schema"
 import { Metadata } from "next"
@@ -38,7 +39,7 @@ export default async function UserDetailsPage({
   return (
     <MainWrapper>
       <DashboardHeader pathName={"/dashboard/users/[id]"} />
-      {feedback === "true" && (
+      {feedback === "true" && shouldDisplayFeedback() && (
         <NewFeedbackComponent
           entityId={userId}
           feedbackType={ProductFeedbackTypeEnum.NEW_USER}

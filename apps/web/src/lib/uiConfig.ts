@@ -61,6 +61,9 @@ export const SUBSCRIPTION_DOWNGRADE_TO_BASIC_GRACE_DAYS = 2
 export const EXPIRY_WARNING_DAYS = 7
 export const FRESH_CONTENT_ANIMATION_CUTOFF_MINUTES = 2
 
+//Feedback
+export const FEEDBACK_DISPLAY_CHANCE = 0.5 //Chance of displaying feedback form to user
+
 //Support
 export const TOTAL_RATING_STARS = 5
 export const MAX_USER_COMMENTS_PER_TICKET = 5

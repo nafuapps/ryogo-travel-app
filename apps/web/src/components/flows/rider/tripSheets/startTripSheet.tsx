@@ -55,8 +55,11 @@ export default function StartTripSheet({
   const schema = z.object({
     odometerReading: z.coerce
       .number<number>(t("Field1.Error1"))
-      .min(minOdo, t("Field1.Error2", { maxOdo: minOdo }))
-      .max(MAX_ODOMETER_LIMIT, t("Field1.Error3"))
+      .min(minOdo, t("Field1.Error2", { minOdo: minOdo }))
+      .max(
+        MAX_ODOMETER_LIMIT,
+        t("Field1.Error3", { maxOdo: MAX_ODOMETER_LIMIT }),
+      )
       .multipleOf(1, t("Field1.Error4"))
       .nonnegative(t("Field1.Error5"))
       .nonoptional(t("Field1.Error1")),

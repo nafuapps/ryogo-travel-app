@@ -742,7 +742,9 @@
         "Title": "Add Agent",
         "Description": "Add an agent to run day-to-day operations (optional)"
       },
-      "Logout": "LOGOUT"
+      "Logout": "LOGOUT",
+      "Success": "Logged out successfully!",
+      "Error": "Cannot logout.. Try again later!"
     }
   },
   "Dashboard": {
@@ -5370,7 +5372,9 @@
         "Title": "Are you sure you want to logout?",
         "NoCTA": "No",
         "Loading": "Loading..",
-        "YesCTA": "Yes, logout"
+        "YesCTA": "Yes, logout",
+        "Success": "Logged out successfully!",
+        "Error": "Cannot logout.. Try again later!"
       }
     },
     "Schedule": {
@@ -5490,8 +5494,8 @@
           "Placeholder": "10000",
           "Description": "Check your odometer and enter the current reading",
           "Error1": "Odometer reading is required",
-          "Error2": "Odometer must be atleast {maxOdo}Km",
-          "Error3": "Odometer must be less than 1000000Km",
+          "Error2": "Odometer must be atleast {minOdo} Km",
+          "Error3": "Odometer must be less than {maxOdo} Km",
           "Error4": "Odometer cannot be in decimals (round it up)",
           "Error5": "Odometer must be a positive number"
         },
@@ -5522,8 +5526,8 @@
           "Placeholder": "10000",
           "Description": "Check your odometer and enter the current reading",
           "Error1": "Odometer reading is required",
-          "Error2": "Odometer must be atleast {maxOdo}Km",
-          "Error3": "Odometer must be less than 1000000Km",
+          "Error2": "Odometer must be atleast {minOdo} Km",
+          "Error3": "Odometer must be less than {maxOdo} Km",
           "Error4": "Odometer cannot be in decimals (round it up)",
           "Error5": "Odometer must be a positive number"
         },
@@ -5564,8 +5568,8 @@
           "Placeholder": "10000",
           "Description": "Check your odometer and enter the current reading",
           "Error1": "Odometer reading is required",
-          "Error2": "Odometer must be atleast {maxOdo}Km",
-          "Error3": "Odometer must be less than 1000000Km",
+          "Error2": "Odometer must be atleast {minOdo} Km",
+          "Error3": "Odometer must be less than {maxOdo} Km",
           "Error4": "Odometer cannot be in decimals (round it up)",
           "Error5": "Odometer must be a positive number"
         },
@@ -5588,7 +5592,7 @@
         },
         "Close": "Cancel",
         "Loading": "Loading",
-        "Success": "{type} confirmed!",
+        "Success": "{type} marked successfully!",
         "Error": "Cannot mark {type} now.. please try again later"
       },
       "TripLog": {

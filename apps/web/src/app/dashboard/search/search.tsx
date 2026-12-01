@@ -337,7 +337,7 @@ export default function SearchPageComponent({
               return (
                 <div
                   key={s}
-                  className="flex items-center justify-center rounded-lg px-2 py-1 lg:px-3 lg:py-1.5 hover:underline bg-slate-100 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-700"
+                  className="flex items-center justify-center rounded-lg px-2 py-1 lg:px-3 lg:py-1.5 hover:underline bg-slate-100 dark:bg-slate-700 hover:opacity-70 hover:cursor-pointer"
                   onClick={() => {
                     formData.setValue("searchTerm", s)
                     handleSearch(s.toUpperCase())

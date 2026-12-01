@@ -1,11 +1,19 @@
 "use client"
 
+import { logoutAction } from "@/app/actions/users/logoutAction"
+import { RyogoOutlineButton } from "@/components/buttons/ryogoButtons"
+import { RyogoIcon } from "@/components/icons/ryogoIcon"
+import RyoGoLogo from "@/components/logo"
 import {
+  SectionColWrapper,
+  SectionRowWrapper,
+} from "@/components/page/pageWrappers"
+import {
+  RyogoCaption,
   RyogoH4,
   RyogoP,
-  RyogoCaption,
-  RyogoTiny,
   RyogoSmall,
+  RyogoTiny,
 } from "@/components/typography"
 import {
   Sidebar,
@@ -14,24 +22,17 @@ import {
   SidebarHeader,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { Check } from "lucide-react"
-import { useTranslations } from "next-intl"
-import RyoGoLogo from "@/components/logo"
-import { RyogoIcon } from "@/components/icons/ryogoIcon"
-import { logoutAction } from "@/app/actions/users/logoutAction"
-import { useTransition } from "react"
-import { RyogoOutlineButton } from "@/components/buttons/ryogoButtons"
 import {
+  AddAgentTotalSteps,
+  AddDriverTotalSteps,
+  AddVehicleTotalSteps,
   CreateAccountTotalSteps,
   VerifyAccountTotalSteps,
-  AddVehicleTotalSteps,
-  AddDriverTotalSteps,
-  AddAgentTotalSteps,
 } from "@/lib/uiConfig"
-import {
-  SectionColWrapper,
-  SectionRowWrapper,
-} from "@/components/page/pageWrappers"
+import { Check } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { useTransition } from "react"
+import { toast } from "sonner"
 
 export default function OnboardingSidebar({
   currentProcess,
@@ -76,7 +77,12 @@ export default function OnboardingSidebar({
 
   async function logoutUser() {
     startTransition(async () => {
-      await logoutAction()
+      const response = await logoutAction()
+      if (response) {
+        toast.success(t("Success"))
+      } else {
+        toast.error(t("Error"))
+      }
     })
   }
 

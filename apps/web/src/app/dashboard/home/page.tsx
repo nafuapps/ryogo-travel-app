@@ -10,6 +10,7 @@ import {
   SUBSCRIPTION_DOWNGRADE_TO_BASIC_GRACE_DAYS,
   SUBSCRIPTION_EXPIRY_REMINDER_DAYS,
 } from "@/lib/uiConfig"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import {
   APP_TRIAL_MODE,
   PREMIUM_TRIAL_DAYS,
@@ -70,7 +71,7 @@ export default async function DashboardHomePage({
       {showTrialStrip && <SubscriptionTrialStrip isOwner={isOwner} />}
       <MainWrapper>
         <DashboardHeader pathName={"/dashboard/home"} />
-        {feedback === "true" && (
+        {feedback === "true" && shouldDisplayFeedback(1) && (
           <NewFeedbackComponent
             entityId={currentUser.agencyId}
             feedbackType={ProductFeedbackTypeEnum.ONBOARDING}

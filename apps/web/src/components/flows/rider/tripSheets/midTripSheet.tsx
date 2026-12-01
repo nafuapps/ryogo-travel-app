@@ -52,13 +52,19 @@ export default function MidTripSheet({
 
   const [open, setOpen] = useState(false)
 
-  const minOdo = booking.assignedVehicle?.odometerReading ?? MIN_ODOMETER_LIMIT
+  const vehicleOdoReading = booking.assignedVehicle?.odometerReading
+
+  const minOdo = vehicleOdoReading ?? MIN_ODOMETER_LIMIT
+
+  const maxOdo = vehicleOdoReading
+    ? vehicleOdoReading + booking.estimatedTotalDistance
+    : MAX_ODOMETER_LIMIT
 
   const schema = z.object({
     odometerReading: z.coerce
       .number<number>(t("Field1.Error1"))
-      .min(minOdo, t("Field1.Error2", { maxOdo: minOdo }))
-      .max(MAX_ODOMETER_LIMIT, t("Field1.Error3"))
+      .min(minOdo, t("Field1.Error2", { minOdo: minOdo }))
+      .max(maxOdo, t("Field1.Error3", { maxOdo: maxOdo }))
       .multipleOf(1, t("Field1.Error4"))
       .nonnegative(t("Field1.Error5"))
       .nonoptional(t("Field1.Error1")),

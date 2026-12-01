@@ -5,6 +5,7 @@ import { pageDescription, pageTitle } from "@/components/page/pageCommons"
 import { MainWrapper } from "@/components/page/pageWrappers"
 import { readPermissions } from "@/lib/permissions"
 import { OrderIdRegex } from "@/lib/regex"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import { BASIC_PLAN_WEEKLY_CONFIRMED_BOOKINGS_ROLLOVER_WINDOW_DAYS } from "@ryogo-travel-app/api/apiConfig"
 import { agencyServices } from "@ryogo-travel-app/api/services/agency.services"
 import { bookingServices } from "@ryogo-travel-app/api/services/booking.services"
@@ -61,6 +62,7 @@ export default async function SubscriptionPage({
     <MainWrapper>
       <DashboardHeader pathName={"/dashboard/account/subscription"} />
       {feedback === "true" &&
+        shouldDisplayFeedback() &&
         orderId &&
         OrderIdRegex.safeParse(orderId).success && (
           <NewFeedbackComponent

@@ -54,17 +54,24 @@ export default function EndTripSheet({
   const t = useTranslations("Rider.MyBooking.EndTrip")
   const router = useRouter()
 
-  const minOdo = booking.assignedVehicle?.odometerReading ?? MIN_ODOMETER_LIMIT
   const [open, setOpen] = useState(false)
 
   const [customerRating, setCustomerRating] = useState(0)
   const [bookingRating, setBookingRating] = useState(0)
 
+  const vehicleOdoReading = booking.assignedVehicle?.odometerReading
+
+  const minOdo = vehicleOdoReading ?? MIN_ODOMETER_LIMIT
+
+  const maxOdo = vehicleOdoReading
+    ? vehicleOdoReading + booking.estimatedTotalDistance
+    : MAX_ODOMETER_LIMIT
+
   const schema = z.object({
     odometerReading: z.coerce
       .number<number>(t("Field1.Error1"))
       .min(minOdo, t("Field1.Error2", { maxOdo: minOdo }))
-      .max(MAX_ODOMETER_LIMIT, t("Field1.Error3"))
+      .max(maxOdo, t("Field1.Error3"))
       .multipleOf(1, t("Field1.Error4"))
       .nonnegative(t("Field1.Error5"))
       .nonoptional(t("Field1.Error1")),

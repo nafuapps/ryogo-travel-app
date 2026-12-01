@@ -50,7 +50,7 @@ export default function AuthAccountCard({
         <RyogoSmall weight="font-bold">{user.name}</RyogoSmall>
         <RyogoCaption color="light">{user.agency.businessName}</RyogoCaption>
         <SectionRowWrapper className="items-center justify-between">
-          <UserRolePill role={user.userRole} />
+          <UserRolePill role={user.userRole} size="sm" />
           {isLink && <RyogoIcon icon={ChevronRight} size="xs" color="light" />}
         </SectionRowWrapper>
       </SectionColWrapper>

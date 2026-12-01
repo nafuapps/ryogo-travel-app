@@ -19,6 +19,7 @@ import { SupportedImageFormats } from "./regex"
 import {
   DASHBOARD_USER_AWAY_MINUTES,
   DASHBOARD_USER_ONLINE_MINUTES,
+  FEEDBACK_DISPLAY_CHANCE,
   MAX_FILE_UPLOAD_SIZE,
 } from "./uiConfig"
 
@@ -76,6 +77,10 @@ export function getOnlineStatus(time?: Date | null) {
     return "Away"
   }
   return "Offline"
+}
+
+export function shouldDisplayFeedback(chance?: number) {
+  return Math.random() < (chance ?? FEEDBACK_DISPLAY_CHANCE)
 }
 
 // export function getEnumValueDisplayPairs<T extends object>(

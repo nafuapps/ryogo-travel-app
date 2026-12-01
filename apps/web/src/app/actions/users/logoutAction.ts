@@ -29,5 +29,7 @@ export async function logoutAction() {
     link: `/dashboard/users/${logoutResult.id}`,
   })
 
+  return logoutResult
+
   redirect("/auth/login", RedirectType.replace)
 }

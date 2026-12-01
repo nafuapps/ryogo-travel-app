@@ -4,6 +4,7 @@ import CustomerDetailHeaderTabs from "@/components/header/detailHeaderTabs/custo
 import { pageDescription, pageTitle } from "@/components/page/pageCommons"
 import { MainWrapper } from "@/components/page/pageWrappers"
 import { readPermissions } from "@/lib/permissions"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import { customerServices } from "@ryogo-travel-app/api/services/customer.services"
 import {
   ProductFeedbackTypeEnum,
@@ -39,7 +40,7 @@ export default async function CustomerDetailsPage({
   return (
     <MainWrapper>
       <DashboardHeader pathName={"/dashboard/customers/[id]"} />
-      {feedback === "true" && (
+      {feedback === "true" && shouldDisplayFeedback() && (
         <NewFeedbackComponent
           entityId={customerId}
           feedbackType={ProductFeedbackTypeEnum.NEW_CUSTOMER}

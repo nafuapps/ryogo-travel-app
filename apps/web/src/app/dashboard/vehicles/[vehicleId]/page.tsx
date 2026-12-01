@@ -4,6 +4,7 @@ import VehicleDetailHeaderTabs from "@/components/header/detailHeaderTabs/vehicl
 import { pageDescription, pageTitle } from "@/components/page/pageCommons"
 import { MainWrapper } from "@/components/page/pageWrappers"
 import { readPermissions } from "@/lib/permissions"
+import { shouldDisplayFeedback } from "@/lib/utils"
 import { vehicleServices } from "@ryogo-travel-app/api/services/vehicle.services"
 import {
   ProductFeedbackTypeEnum,
@@ -40,7 +41,7 @@ export default async function VehicleDetailsPage({
   return (
     <MainWrapper>
       <DashboardHeader pathName={"/dashboard/vehicles/[id]"} />
-      {feedback === "true" && (
+      {feedback === "true" && shouldDisplayFeedback() && (
         <NewFeedbackComponent
           entityId={vehicleId}
           feedbackType={ProductFeedbackTypeEnum.NEW_VEHICLE}

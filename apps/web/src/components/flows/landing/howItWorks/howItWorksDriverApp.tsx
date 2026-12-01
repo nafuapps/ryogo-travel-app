@@ -22,7 +22,6 @@ import { useTranslations } from "next-intl"
 export default function HowItWorksDriverAppSection() {
   const t = useTranslations("Landing.HowItWorks.DriverApp")
 
-  //TODO: Add product images
   const items: SlideshowItemType[] = [
     {
       src: "/how_it_works/drivers/invite.webm",
@@ -31,7 +30,7 @@ export default function HowItWorksDriverAppSection() {
       description: t("D0.Description"),
     },
     {
-      src: "/how_it_works/drivers/easy.webm",
+      src: "/how_it_works/drivers/manage.webm",
       icon: Zap,
       title: t("D1.Title"),
       description: t("D1.Description"),

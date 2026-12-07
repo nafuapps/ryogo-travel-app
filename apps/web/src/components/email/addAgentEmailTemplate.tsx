@@ -3,18 +3,20 @@ import EmailFooter from "./emailFooter"
 export function AddAgentEmailTemplate({
   name,
   password,
+  agencyName,
   link,
 }: {
   name: string
   password: string
+  agencyName?: string
   link: string
 }) {
   return (
     <div>
       <h2>Welcome, {name}!</h2>
       <p>
-        You have been added as an agent on RyoGo. We are excited to have you on
-        board!
+        You have been added as an agent by {agencyName ?? "your agency"} on
+        RyoGo. We are excited to have you on board!
       </p>
       <p>Your password is:</p>
       <h3>{password}</h3>

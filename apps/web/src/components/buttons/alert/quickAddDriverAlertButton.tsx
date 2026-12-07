@@ -1,16 +1,16 @@
 "use client"
 
-import { useTransition } from "react"
-import { toast } from "sonner"
-import { useRouter } from "next/navigation"
-import { useTranslations } from "next-intl"
-import RyogoAlertDialog from "./ryogoAlertDialog"
 import { addDriverAction } from "@/app/actions/drivers/addDriverAction"
 import {
   RyogoDefaultButton,
   RyogoWhiteButton,
 } from "@/components/buttons/ryogoButtons"
 import compressImage from "@/lib/imageCompression"
+import { useTranslations } from "next-intl"
+import { useRouter } from "next/navigation"
+import { useTransition } from "react"
+import { toast } from "sonner"
+import RyogoAlertDialog from "./ryogoAlertDialog"
 
 export default function QuickAddDriverAlertButton({
   agencyId,
@@ -39,15 +39,16 @@ export default function QuickAddDriverAlertButton({
   const router = useRouter()
 
   async function quickAddDriver() {
+    const userPhotos = await compressImage(photo)
     startTransition(async () => {
       const addedDriver = await addDriverAction({
         data: {
-          agencyId: agencyId,
-          addedByUserId: addedByUserId,
-          name: name,
-          email: email,
-          phone: phone,
-          userPhotos: await compressImage(photo),
+          agencyId,
+          addedByUserId,
+          name,
+          email,
+          phone,
+          userPhotos,
         },
         agencyName,
       })

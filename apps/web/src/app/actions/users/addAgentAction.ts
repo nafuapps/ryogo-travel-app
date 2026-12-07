@@ -66,6 +66,7 @@ export async function addAgentAction({
     element: AddAgentEmailTemplate({
       name: addedAgent.name,
       password: addedAgent.password,
+      agencyName: agencyName,
       link: absoluteUrl,
     }),
   })

@@ -85,6 +85,7 @@ export async function addDriverAction({
     element: AddDriverEmailTemplate({
       name: addedDriver.name,
       password: addedDriver.password,
+      agencyName: agencyName,
       link: absoluteUrl,
     }),
   })

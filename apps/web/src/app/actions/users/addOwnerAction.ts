@@ -69,6 +69,7 @@ export async function addOwnerAction({
     element: AddOwnerEmailTemplate({
       name: addedOwner.name,
       password: addedOwner.password,
+      agencyName: agencyName,
       link: absoluteUrl,
     }),
   })

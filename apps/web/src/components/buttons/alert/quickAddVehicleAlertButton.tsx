@@ -1,20 +1,20 @@
 "use client"
 
-import { useTransition } from "react"
-import { toast } from "sonner"
-import { useRouter } from "next/navigation"
-import { useTranslations } from "next-intl"
-import RyogoAlertDialog from "./ryogoAlertDialog"
-import {
-  VehicleTypesEnum,
-  VehicleBrandEnum,
-  VehicleColorEnum,
-} from "@ryogo-travel-app/db/schema"
 import { addVehicleAction } from "@/app/actions/vehicles/addVehicleAction"
 import {
-  RyogoOutlineButton,
   RyogoDefaultButton,
+  RyogoOutlineButton,
 } from "@/components/buttons/ryogoButtons"
+import {
+  VehicleBrandEnum,
+  VehicleColorEnum,
+  VehicleTypesEnum,
+} from "@ryogo-travel-app/db/schema"
+import { useTranslations } from "next-intl"
+import { useRouter } from "next/navigation"
+import { useTransition } from "react"
+import { toast } from "sonner"
+import RyogoAlertDialog from "./ryogoAlertDialog"
 
 export default function QuickAddVehicleAlertButton({
   agencyId,
@@ -45,13 +45,13 @@ export default function QuickAddVehicleAlertButton({
   async function quickAddVehicle() {
     startTransition(async () => {
       const addedVehicle = await addVehicleAction({
-        agencyId: agencyId,
-        addedByUserId: addedByUserId,
-        vehicleNumber: vehicleNumber,
-        type: type,
-        brand: brand,
-        color: color,
-        model: model,
+        agencyId,
+        addedByUserId,
+        vehicleNumber,
+        type,
+        brand,
+        color,
+        model,
       })
 
       if (addedVehicle) {
